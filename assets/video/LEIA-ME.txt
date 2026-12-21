@@ -1,0 +1,9 @@
+Vídeo do topo (Visualy)
+
+Salve aqui, com estes nomes exatos:
+  institucional-loop.mp4   corte curto de 10 a 20 s, SEM áudio, 1280x720, H.264, até ~3 MB (toca mudo e em loop no topo)
+  institucional-loop.webm  a mesma coisa em WebM/VP9 (opcional, mais leve)
+  institucional.mp4        vídeo completo, COM áudio (abre numa janela ao clicar em "Assistir ao vídeo completo")
+
+Sem os arquivos, o topo mostra a foto aérea da matriz e o botão do vídeo completo fica escondido.
+Se a Visualy puder entregar um corte vertical 9:16 do loop, avise: dá para usar só no celular.

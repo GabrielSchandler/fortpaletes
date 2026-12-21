@@ -1,0 +1,23 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/empresa", "destination": "/#historia", "permanent": true },
+    { "source": "/empresa/", "destination": "/#historia", "permanent": true },
+    { "source": "/produtos", "destination": "/#modelos", "permanent": true },
+    { "source": "/produtos/", "destination": "/#modelos", "permanent": true },
+    { "source": "/sustentabilidade", "destination": "/#sustentabilidade", "permanent": true },
+    { "source": "/sustentabilidade/", "destination": "/#sustentabilidade", "permanent": true },
+    { "source": "/tecnologia", "destination": "/#tecnologia", "permanent": true },
+    { "source": "/tecnologia/", "destination": "/#tecnologia", "permanent": true },
+    { "source": "/contato", "destination": "/#contato", "permanent": true },
+    { "source": "/contato/", "destination": "/#contato", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/assets/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] },
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+    ] }
+  ]
+}
