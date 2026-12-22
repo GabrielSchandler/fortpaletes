@@ -88,7 +88,7 @@ for (const rel of paginas) {
       if (u.startsWith('mailto:') && !u.startsWith(`mailto:${CONTATO.email}`)) problemas.push(`${rel}: e-mail diferente do cadastrado (${u})`);
       continue;
     }
-    const [alvo, ancora] = u.split('#');
+    const [alvoBruto, ancora] = u.split('#'); const alvo = alvoBruto.split('?')[0];
     let arq = alvo === '' ? rel : alvo.startsWith('/') ? alvo.slice(1) : path.posix.normalize(path.posix.join(base, alvo));
     if (arq === '' || arq.endsWith('/')) arq += 'index.html';
     if (!existe(arq)) {
