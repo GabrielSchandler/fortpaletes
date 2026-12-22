@@ -149,7 +149,7 @@ ${META_ROBOTS}
 <meta property="og:description" content="${esc(descricao)}">
 <meta property="og:image" content="${SITE}/assets/img/matriz.jpg">
 <link rel="preload" href="${p}assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${p}assets/css/site.css">
+<link rel="stylesheet" href="${p}assets/css/site.css?v=20261222b">
 <script>document.documentElement.className='js';setTimeout(function(){if(!window.__fort)document.documentElement.classList.add('sem-js-ok')},2500);</script>
 ${extraHead}
 </head>
@@ -162,7 +162,7 @@ ${corpo}
 </main>
 ${rodape(p)}
 ${flutuantes()}
-<script src="${p}assets/js/site.js" defer></script>
+<script src="${p}assets/js/site.js?v=20261222b" defer></script>
 </body>
 </html>
 `;
