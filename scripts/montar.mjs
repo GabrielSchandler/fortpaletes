@@ -62,7 +62,7 @@ const ICONES = {
   linkedin: 'M5 9v10M5 5.5v.01M10 19V9m0 4c0-2 1.5-4 4-4s3.5 1.7 3.5 4v6',
   facebook: 'M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z',
 };
-const SPRITE = `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${Object.entries(ICONES).map(([id, d]) => `<symbol id="i-${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></symbol>`).join('')}</defs></svg>`;
+const SPRITE = `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${Object.entries(ICONES).map(([id, d]) => `<symbol id="i-${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></symbol>`).join('')}<symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></defs></svg>`;
 const ico = (id, cls = '') => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
 /* ---------- Cabeçalho, rodapé e barras (iguais em todas as páginas) ---------- */
@@ -76,7 +76,7 @@ ${NAV(p).map(([h, t]) => `        <li><a href="${h}">${t}</a></li>`).join('\n')}
     </nav>
     <div class="cab-acoes">
       <a class="cab-tel" href="tel:${CONTATO.tel}">${ico('tel')}<span>${CONTATO.telExibe}</span></a>
-      <a class="btn btn-verde btn-sm cab-cta" href="${wa(MSG_GERAL)}" target="_blank" rel="noopener">Solicitar orçamento<span class="btn-ico">${ico('seta')}</span></a>
+      <a class="btn btn-verde btn-sm cab-cta" href="${wa(MSG_GERAL)}" target="_blank" rel="noopener">Solicitar orçamento<span class="btn-ico">${ico('whatsapp')}</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-painel" aria-label="Abrir menu"><span></span><span></span></button>
     </div>
   </div>
@@ -86,7 +86,7 @@ ${NAV(p).map(([h, t]) => `        <li><a href="${h}">${t}</a></li>`).join('\n')}
 ${NAV(p).map(([h, t], i) => `    <a href="${h}" style="--i:${i}">${t}</a>`).join('\n')}
   </nav>
   <div class="menu-contato">
-    <a class="btn btn-verde" href="${wa(MSG_GERAL)}" target="_blank" rel="noopener">Orçar no WhatsApp<span class="btn-ico">${ico('seta')}</span></a>
+    <a class="btn btn-verde" href="${wa(MSG_GERAL)}" target="_blank" rel="noopener">Orçar no WhatsApp<span class="btn-ico">${ico('whatsapp')}</span></a>
     <a class="menu-tel" href="tel:${CONTATO.tel}">${ico('tel')} ${CONTATO.telExibe}</a>
   </div>
 </div>`;
@@ -133,9 +133,9 @@ const rodape = (p) => `<footer class="rodape">
   </div>
 </footer>`;
 
-const flutuantes = () => `<aside aria-label="Atalho de contato"><a class="fab" href="${wa(MSG_GERAL)}" target="_blank" rel="noopener" aria-label="Falar com o comercial pelo WhatsApp">${ico('chat')}<span>Fale com o comercial</span></a></aside>
+const flutuantes = () => `<aside aria-label="Atalho de contato"><a class="fab" href="${wa(MSG_GERAL)}" target="_blank" rel="noopener" aria-label="Falar com o comercial pelo WhatsApp">${ico('whatsapp')}<span>Fale com o comercial</span></a></aside>
 <nav class="barra-celular" aria-label="Contato rápido">
-  <a class="btn btn-verde" href="${wa(MSG_GERAL)}" target="_blank" rel="noopener">Orçar no WhatsApp</a>
+  <a class="btn btn-verde" href="${wa(MSG_GERAL)}" target="_blank" rel="noopener">${ico('whatsapp', 'ico-wa')}Orçar no WhatsApp</a>
   <a class="btn btn-claro" href="tel:${CONTATO.tel}">Ligar</a>
 </nav>`;
 
@@ -161,7 +161,7 @@ ${META_ROBOTS}
 <meta property="og:description" content="${esc(descricao)}">
 <meta property="og:image" content="${SITE}/assets/img/matriz.jpg">
 <link rel="preload" href="${p}assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${p}assets/css/site.css?v=20261222d">
+<link rel="stylesheet" href="${p}assets/css/site.css?v=20261222e">
 <script>document.documentElement.className='js';setTimeout(function(){if(!window.__fort)document.documentElement.classList.add('sem-js-ok')},2500);</script>
 ${extraHead}
 </head>
@@ -174,7 +174,7 @@ ${corpo}
 </main>
 ${rodape(p)}
 ${flutuantes()}
-<script src="${p}assets/js/site.js?v=20261222d" defer></script>
+<script src="${p}assets/js/site.js?v=20261222e" defer></script>
 </body>
 </html>
 `;
@@ -201,7 +201,7 @@ for (const a of artigos) {
     <div class="texto rv" style="--i:3">${a.corpo}</div>
     <div class="cta-artigo rv">
       <p>${esc(a.cta.texto)}</p>
-      <a class="btn btn-verde" href="${WA}${encodeURIComponent(a.cta.msg)}" target="_blank" rel="noopener">Falar no WhatsApp<span class="btn-ico">${ico('seta')}</span></a>
+      <a class="btn btn-verde" href="${WA}${encodeURIComponent(a.cta.msg)}" target="_blank" rel="noopener">Falar no WhatsApp<span class="btn-ico">${ico('whatsapp')}</span></a>
     </div>
   </div>
 </article>`;
@@ -256,7 +256,7 @@ grava('404.html', pagina({
     </div>
     <div class="cta-artigo rv">
       <p>Precisa de um orçamento de paletes?</p>
-      <a class="btn btn-verde" href="${wa(MSG_GERAL)}" target="_blank" rel="noopener">Falar no WhatsApp<span class="btn-ico">${ico('seta')}</span></a>
+      <a class="btn btn-verde" href="${wa(MSG_GERAL)}" target="_blank" rel="noopener">Falar no WhatsApp<span class="btn-ico">${ico('whatsapp')}</span></a>
     </div>
   </div>
 </section>`,
@@ -315,7 +315,7 @@ ${SERVICOS.map((s) => `            <option>${esc(s.opcao)}</option>`).join('\n')
 // Vídeo: as fontes e o botão do vídeo completo só entram se os arquivos existirem
 const fontes = [['webm', 'video/webm'], ['mp4', 'video/mp4']].filter(([e]) => tem(`assets/video/institucional-loop.${e}`));
 const bloco_video = fontes.length
-  ? `<video id="video-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/hero-poster.webp">
+  ? `<video id="video-loop" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" poster="assets/img/hero-poster.webp">
 ${fontes.map(([e, t]) => `        <source src="assets/video/institucional-loop.${e}" type="${t}">`).join('\n')}
       </video>
       <button class="pausa" type="button" id="pausar-video" aria-pressed="false" hidden>Pausar vídeo</button>`
