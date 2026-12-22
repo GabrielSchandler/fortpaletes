@@ -1,6 +1,6 @@
 # Plano do site — Fort Paletes
 
-Planejamento de 21/12/2026. Ainda não há código: este arquivo é o roteiro da construção e a lista do que
+Planejamento de 21/12/2026 (histórico: o site já foi construído e passou por uma rodada de melhorias em 22/12; estado atual em README.md, PENDENCIAS.md e docs/QA.md). Este arquivo é o roteiro da construção e a lista do que
 precisa ser validado com o Alex (OCTO) e com a gerência da Fort antes de publicar.
 
 Base: ata da reunião de 08/07 (Marcelo Pépe / Fort, Alex Ribas / OCTO) e levantamento do site atual

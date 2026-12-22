@@ -3,10 +3,28 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { artigos, privacidade, WA } from '../conteudo/artigos.mjs';
+import { CONTATO, MODELOS, SERVICOS, MSG_GERAL, wa } from '../conteudo/dados.mjs';
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://fortpaletes.com.br';
-const msgGeral = encodeURIComponent('Olá! Vim pelo site e quero um orçamento de paletes.');
+const msgGeral = encodeURIComponent(MSG_GERAL);
+
+// PRÉVIA: enquanto a gerência da Fort não aprovar, todas as páginas saem com noindex e o robots.txt bloqueia.
+// Para a publicação final (só após o aceite): FORT_PUBLICAR=1 node scripts/montar.mjs
+const PREVIA = process.env.FORT_PUBLICAR !== '1';
+const META_ROBOTS = PREVIA
+  ? '<meta name="robots" content="noindex, nofollow">'
+  : '<meta name="robots" content="index, follow">';
+
+const NAV = (p) => [
+  [`${p}#modelos`, 'Produtos'],
+  [`${p}#servicos`, 'Serviços'],
+  [`${p}#tecnologia`, 'Tecnologia'],
+  [`${p}#sustentabilidade`, 'Sustentabilidade'],
+  [`${p}#qualidade`, 'Qualidade'],
+  [`${p}blog/`, 'Guia técnico'],
+  [`${p}#contato`, 'Contato'],
+];
 
 const grava = (rel, texto) => {
   const arq = path.join(raiz, rel);
@@ -27,8 +45,8 @@ function pagina({ p, titulo, descricao, caminho, corpo, extraHead = '' }) {
 <title>${esc(titulo)} | Fort Paletes</title>
 <meta name="description" content="${esc(descricao)}">
 <meta name="theme-color" content="#262626">
-<!-- PRÉVIA: remover a linha abaixo quando a gerência da Fort aprovar a publicação -->
-<meta name="robots" content="noindex, nofollow">
+${META_ROBOTS}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="${SITE}${caminho}">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pt_BR">
@@ -45,23 +63,13 @@ ${extraHead}
 <nav class="nav" aria-label="Principal">
   <a class="nav-logo" href="${p}" aria-label="Fort Paletes, ir à página inicial"><img src="${p}assets/img/marca/logo-branco.png" width="106" height="40" alt="Fort Paletes"></a>
   <ul>
-    <li><a href="${p}#modelos">Modelos</a></li>
-    <li><a href="${p}#servicos">Serviços</a></li>
-    <li><a href="${p}#sustentabilidade">Sustentabilidade</a></li>
-    <li><a href="${p}#historia">História</a></li>
-    <li><a href="${p}blog/">Guia técnico</a></li>
-    <li><a href="${p}#contato">Contato</a></li>
+${NAV(p).map(([h, t]) => `    <li><a href="${h}">${t}</a></li>`).join('\n')}
   </ul>
   <a class="btn btn-verde" href="${WA}${msgGeral}">Orçar no WhatsApp</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-painel">Menu</button>
 </nav>
 <div class="menu-painel" id="menu-painel" hidden>
-  <a href="${p}#modelos">Modelos</a>
-  <a href="${p}#servicos">Serviços</a>
-  <a href="${p}#sustentabilidade">Sustentabilidade</a>
-  <a href="${p}#historia">História</a>
-  <a href="${p}blog/">Guia técnico</a>
-  <a href="${p}#contato">Contato</a>
+${NAV(p).map(([h, t]) => `  <a href="${h}">${t}</a>`).join('\n')}
 </div>
 <main id="conteudo">
 ${corpo}
@@ -69,25 +77,25 @@ ${corpo}
 <footer class="rodape">
   <div class="grade rod-grade">
     <div class="rod-contatos">
-      <a href="https://wa.me/5515996191239" target="_blank" rel="noopener">(15) 99619-1239</a>
-      <a href="tel:+551535324754">(15) 3532-4754</a>
-      <a href="mailto:contato@fortpaletes.com.br">contato@fortpaletes.com.br</a>
+      <a href="${wa()}" target="_blank" rel="noopener">${CONTATO.waExibe}</a>
+      <a href="tel:${CONTATO.tel}">${CONTATO.telExibe}</a>
+      <a href="mailto:${CONTATO.email}">${CONTATO.email}</a>
     </div>
     <nav class="rod-links" aria-label="Rodapé">
-      <div><h3>A página</h3><a href="${p}#modelos">Modelos</a><a href="${p}#servicos">Serviços</a><a href="${p}#sustentabilidade">Sustentabilidade</a><a href="${p}#historia">História</a></div>
-      <div><h3>Fort</h3><a href="${p}blog/">Guia técnico</a><a href="https://www.instagram.com/fortpaletes/" target="_blank" rel="noopener">Instagram</a><a href="https://br.linkedin.com/company/fort-industria-e-comercio-de-embalagens-ltda" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div><p class="rod-tit">O site</p>${NAV(p).slice(0, 5).map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
+      <div><p class="rod-tit">Fort</p><a href="${p}blog/">Guia técnico</a><a href="https://www.instagram.com/fortpaletes/" target="_blank" rel="noopener">Instagram</a><a href="https://br.linkedin.com/company/fort-industria-e-comercio-de-embalagens-ltda" target="_blank" rel="noopener">LinkedIn</a></div>
     </nav>
   </div>
   <div class="rod-legal">
-    <span>© <span id="ano">2026</span> Fort Indústria e Comércio de Embalagens Ltda. Itararé e Itatinga, SP.</span>
+    <span>© <span id="ano">2026</span> ${CONTATO.razao}${CONTATO.cnpj ? ' · CNPJ ' + CONTATO.cnpj : ''}. Itararé e Itatinga, SP.</span>
     <span><a href="${p}politica-de-privacidade/">Política de privacidade</a> · <a href="#conteudo">Voltar ao topo</a></span>
   </div>
   <span class="rod-marca" aria-hidden="true">FORT.</span>
 </footer>
-<div class="barra-celular" role="group" aria-label="Contato rápido">
+<nav class="barra-celular" aria-label="Contato rápido">
   <a class="btn btn-verde" href="${WA}${msgGeral}">Orçar no WhatsApp</a>
-  <a class="btn btn-papel" href="tel:+551535324754">Ligar</a>
-</div>
+  <a class="btn btn-papel" href="tel:${CONTATO.tel}">Ligar</a>
+</nav>
 <script src="${p}assets/js/site.js" defer></script>
 </body>
 </html>
@@ -164,3 +172,109 @@ grava('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
 </urlset>
 `);
+
+// --- 404 ---
+grava('404.html', pagina({
+  p: '/', titulo: 'Página não encontrada', caminho: '/404.html',
+  descricao: 'A página que você procura não existe ou mudou de endereço.',
+  corpo: `<section class="pagina">
+  <div class="miolo">
+    <h1 class="rv">Não encontramos esta página.</h1>
+    <div class="texto rv" style="--i:1">
+      <p>O endereço pode ter mudado. Volte para a <a href="/">página inicial</a>, veja os <a href="/#modelos">modelos de palete</a> ou fale com o comercial.</p>
+    </div>
+    <div class="cta-artigo rv">
+      <p>Precisa de um orçamento de paletes?</p>
+      <a class="btn" href="${wa(MSG_GERAL)}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>`,
+}));
+
+// --- peças da página inicial que vêm de conteudo/dados.mjs ---
+const esc2 = esc;
+const mensagemModelo = (m) => `Olá! Vim pelo site e quero orçamento do ${m.nome}.`;
+const mensagemFicha = (m) => `Olá! Vim pelo site e preciso da ficha técnica do ${m.nome}.`;
+
+const cartoes_modelos = MODELOS.map((m, i) => `    <li class="card" data-id="${m.id}" data-entradas="${m.entradas}" data-rev="${m.rev}" data-uso="${m.uso}" data-modelo="${esc2(m.nome)}">
+      <div class="tile t${(i % 3) + 1}"><img src="assets/img/produtos/${m.img}.webp" width="${m.w}" height="${m.h}" loading="lazy" decoding="async" alt="${esc2(m.alt)}"></div>
+      <h3>${esc2(m.nome)}</h3>
+      <p class="fatos">${esc2(m.fatos)}</p>
+      <p class="validar-nota" hidden>Dado técnico em confirmação. Consulte a engenharia da Fort antes de decidir.</p>
+      <div class="card-acoes">
+        <a class="link" href="#contato" data-modelo="${esc2(m.nome)}">Orçar este modelo</a>
+        <a class="link" href="${wa(mensagemFicha(m))}" target="_blank" rel="noopener" data-produto="${m.id}">Ficha técnica</a>
+      </div>
+    </li>`).join('\n');
+
+const bloco_cards = `${cartoes_modelos}
+    <li class="grupo-validar" hidden>
+      <h3>A validar com a engenharia</h3>
+      <p>Estes modelos ainda não têm todos os dados confirmados para a sua seleção. Não os trate como compatíveis sem falar com o comercial.</p>
+    </li>
+    <li class="card-nota card-fixo">
+      <h3>Medidas e carga de cada modelo</h3>
+      <p>Dimensões, carga e peso saem na ficha técnica, enviada pelo comercial.</p>
+      <a class="link" href="${wa('Olá! Vim pelo site e preciso da ficha técnica dos paletes.')}" target="_blank" rel="noopener">Pedir a ficha técnica</a>
+    </li>
+    <li class="card-nota card-fixo card-duvida">
+      <h3>Ainda não sei o modelo</h3>
+      <p>Conte o que você movimenta e a quantidade. Indicamos o palete.</p>
+      <a class="link" href="#contato" data-modelo="">Pedir indicação</a>
+    </li>`;
+
+const opcoes_form = `<option value="">Ainda não sei: quero ajuda para escolher</option>
+          <optgroup label="Modelos">
+${MODELOS.map((m) => `            <option>${esc2(m.nome)}</option>`).join('\n')}
+          </optgroup>
+          <optgroup label="Serviços">
+${SERVICOS.map((s) => `            <option>${esc2(s.opcao)}</option>`).join('\n')}
+          </optgroup>`;
+
+const troca = (html, nome, miolo) => {
+  const re = new RegExp(`(<!--@${nome}-->)[\\s\\S]*?(<!--/@${nome}-->)`);
+  if (!re.test(html)) throw new Error(`marcador @${nome} não encontrado no index.html`);
+  return html.replace(re, (_, a, b) => `${a}\n${miolo}\n    ${b}`);
+};
+
+// Serviços: a foto só entra se o arquivo existir (evita imagem quebrada e erro no console)
+const tem = (rel) => fs.existsSync(path.join(raiz, rel));
+const bloco_servicos = SERVICOS.map((sv, i) => `    <li class="srv rv"${i ? ` style="--i:${i}"` : ''}>
+${tem('assets/img/ambiente/' + sv.foto) ? `      <div class="srv-foto"><img src="assets/img/ambiente/${sv.foto}" width="1600" height="900" loading="lazy" decoding="async" alt="${esc2(sv.fotoAlt)}"></div>\n` : ''}      <h3>${esc2(sv.nome)}</h3>
+      <p>${esc2(sv.desc)}</p>
+      <a class="btn btn-verde" href="${wa(sv.msg)}" target="_blank" rel="noopener" data-servico="${sv.id}">${esc2(sv.botao)}</a>
+    </li>`).join('\n');
+
+// Vídeo: as fontes e o botão do vídeo completo só entram se os arquivos existirem
+const fontes = [['webm', 'video/webm'], ['mp4', 'video/mp4']].filter(([e]) => tem(`assets/video/institucional-loop.${e}`));
+const bloco_video = fontes.length
+  ? `<video id="video-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/matriz.webp">
+${fontes.map(([e, t]) => `      <source src="assets/video/institucional-loop.${e}" type="${t}">`).join('\n')}
+    </video>
+    <button class="pausa" type="button" id="pausar-video" aria-pressed="false" hidden>Pausar vídeo</button>`
+  : '<!-- sem vídeo: salve assets/video/institucional-loop.mp4 e .webm e rode node scripts/montar.mjs -->';
+const bloco_dialogo = tem('assets/video/institucional.mp4')
+  ? `<dialog class="dlg" id="dlg-video" aria-label="Vídeo institucional da Fort Paletes">
+  <video controls playsinline preload="none" src="assets/video/institucional.mp4"></video>
+  <form method="dialog"><button aria-label="Fechar o vídeo">Fechar</button></form>
+</dialog>`
+  : '<!-- sem vídeo completo: salve assets/video/institucional.mp4 e rode node scripts/montar.mjs -->';
+const bloco_btn_video = tem('assets/video/institucional.mp4')
+  ? '<button class="link" type="button" id="abrir-video">Assistir ao vídeo completo</button>' : '';
+
+let home = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
+home = troca(home, 'cards', bloco_cards);
+home = troca(home, 'servicos', bloco_servicos);
+home = troca(home, 'video', `    ${bloco_video}`);
+home = troca(home, 'dialogo', bloco_dialogo);
+home = troca(home, 'btn-video', bloco_btn_video);
+home = troca(home, 'opcoes-form', `          ${opcoes_form}`);
+home = home.replace(/(<!--@robots-->)[\s\S]*?(<!--\/@robots-->)/, `$1\n${META_ROBOTS}\n$2`);
+fs.writeFileSync(path.join(raiz, 'index.html'), home);
+console.log('atualizado index.html (cards, opções do formulário, robots)');
+
+// --- robots.txt ---
+grava('robots.txt', PREVIA
+  ? `# PRÉVIA de homologação: não indexar.\nUser-agent: *\nDisallow: /\n`
+  : `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(PREVIA ? '\nMODO PRÉVIA (noindex).' : '\nMODO PUBLICAÇÃO: sem noindex. Só use após o aceite da Fort.');

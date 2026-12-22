@@ -1,7 +1,8 @@
 // Conteúdo do blog e da política de privacidade. Edite aqui e rode `node scripts/montar.mjs`.
 // RASCUNHO: toda norma, medida e afirmação técnica abaixo deve ser conferida na fonte oficial e aprovada pela Fort antes de publicar.
 
-export const WA = 'https://wa.me/5515996191239?text=';
+import { CONTATO } from './dados.mjs';
+export const WA = `https://wa.me/${CONTATO.wa}?text=`;
 
 export const artigos = [
   {

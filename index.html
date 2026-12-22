@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fort Paletes | Fabricante de paletes de madeira em Itararé-SP</title>
-<meta name="description" content="Fabricamos paletes de pinus reflorestado em linha automática, em Itararé e Itatinga (SP): Fort 10 ao Fort 50, PBR, Europalete e bobina. Locação, reforma e fabricação na sua planta. Peça orçamento pelo WhatsApp.">
+<meta name="description" content="Fort Paletes: fabricação, locação e reforma de paletes de madeira em Itararé e Itatinga (SP). Fort 10 ao Fort 50, PBR, Europalete e bobina. Peça orçamento pelo WhatsApp.">
 <meta name="theme-color" content="#262626">
-<!-- PRÉVIA: remover a linha abaixo quando a gerência da Fort aprovar a publicação -->
+<!--@robots-->
 <meta name="robots" content="noindex, nofollow">
+<!--/@robots-->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://fortpaletes.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -16,7 +18,8 @@
 <meta property="og:image" content="https://fortpaletes.com.br/assets/img/matriz.jpg">
 <meta property="og:url" content="https://fortpaletes.com.br/">
 <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/matriz.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/img/matriz-640.webp" as="image" media="(max-width: 700px)" fetchpriority="high">
+<link rel="preload" href="assets/img/matriz.webp" as="image" media="(min-width: 701px)" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>
 document.documentElement.className = 'js';
@@ -48,17 +51,18 @@ setTimeout(function () { if (!window.__fort) document.documentElement.classList.
 </script>
 </head>
 <body>
-<a class="pular" href="#modelos">Pular para o conteúdo</a>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <nav class="nav" aria-label="Principal">
   <a class="nav-logo" href="#topo" aria-label="Fort Paletes, ir ao topo">
     <img src="assets/img/marca/logo-branco.png" width="106" height="40" alt="Fort Paletes">
   </a>
   <ul>
-    <li><a href="#modelos">Modelos</a></li>
+    <li><a href="#modelos">Produtos</a></li>
     <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#tecnologia">Tecnologia</a></li>
     <li><a href="#sustentabilidade">Sustentabilidade</a></li>
-    <li><a href="#historia">História</a></li>
+    <li><a href="#qualidade">Qualidade</a></li>
     <li><a href="#guia">Guia técnico</a></li>
     <li><a href="#contato">Contato</a></li>
   </ul>
@@ -66,47 +70,54 @@ setTimeout(function () { if (!window.__fort) document.documentElement.classList.
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-painel">Menu</button>
 </nav>
 <div class="menu-painel" id="menu-painel" hidden>
-  <a href="#modelos">Modelos</a>
+  <a href="#modelos">Produtos</a>
   <a href="#servicos">Serviços</a>
+  <a href="#tecnologia">Tecnologia</a>
   <a href="#sustentabilidade">Sustentabilidade</a>
-  <a href="#historia">História</a>
+  <a href="#qualidade">Qualidade</a>
   <a href="#guia">Guia técnico</a>
   <a href="#contato">Contato</a>
 </div>
 
-<main>
+<main id="conteudo">
 
 <!-- 1. TOPO -->
 <header class="topo" id="topo">
   <div class="topo-corpo">
     <h1 class="titulo"><span class="linha"><span>A base forte</span></span><span class="linha"><span>da distribuição.</span></span></h1>
     <div class="topo-apoio">
-      <p>Paletes de pinus reflorestado, feitos em linha automática em Itararé-SP há mais de 30 anos.</p>
+      <p>Fabricamos, alugamos e reformamos paletes de madeira para a indústria e a distribuição, com linha automática em Itararé-SP.</p>
       <div class="acoes">
-        <a class="btn btn-verde" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20paletes." data-evento="topo">
-          Pedir orçamento no WhatsApp
+        <a class="btn btn-verde" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20paletes." target="_blank" rel="noopener" data-evento="topo">
+          Solicitar orçamento
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
         </a>
-        <button class="link" type="button" id="abrir-video" hidden>Assistir ao vídeo completo</button>
+        <a class="btn btn-sec" href="#modelos">Conheça nossos produtos</a>
+        <!--@btn-video-->
+
+    <!--/@btn-video-->
       </div>
     </div>
   </div>
 
-  <!-- O vídeo da Visualy entra aqui: salve o loop em assets/video/institucional-loop.mp4 (e .webm). Sem o arquivo, a foto aérea fica no lugar. -->
+  <!-- O vídeo da Visualy entra aqui: salve o loop em assets/video/institucional-loop.mp4 (e .webm) e, de preferência, um poster em assets/video/poster.webp. Sem o arquivo, a foto aérea fica no lugar. -->
   <figure class="midia" id="midia">
-    <img src="assets/img/matriz.webp" width="1280" height="720" alt="Vista aérea da fábrica da Fort Paletes em Itararé, com galpões, pátio de estocagem e áreas de reflorestamento ao redor" fetchpriority="high">
-    <video id="video-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
-      <source src="assets/video/institucional-loop.webm" type="video/webm">
-      <source src="assets/video/institucional-loop.mp4" type="video/mp4">
-    </video>
+    <picture>
+      <source media="(max-width: 700px)" srcset="assets/img/matriz-640.webp">
+      <img src="assets/img/matriz.webp" width="1280" height="720" alt="Vista aérea da fábrica da Fort Paletes em Itararé, com galpões, pátio de estocagem e áreas de reflorestamento ao redor" fetchpriority="high" decoding="async">
+    </picture>
+    <!--@video-->
+    <!-- sem vídeo: salve assets/video/institucional-loop.mp4 e .webm e rode node scripts/montar.mjs -->
+    <!--/@video-->
   </figure>
 
   <ul class="numeros" aria-label="A Fort em números">
-    <li><strong>30+</strong><span>anos de mercado</span></li>
     <li><strong>2</strong><span>fábricas: Itararé e Itatinga, em SP</span></li>
-    <li><strong>450</strong><span>paletes por hora na linha automática</span></li>
+    <li><strong>450/h</strong><span>capacidade da linha automática de Itararé</span></li>
     <li><strong>10</strong><span>modelos, do Fort 10 ao PBR e à Europalete</span></li>
+    <li><strong>ISO 9001</strong><span>gestão da qualidade certificada na fábrica de Itatinga</span></li>
   </ul>
+  <p class="faixa-clientes">Operações que já recebem paletes da Fort: <span>Atacadão, Bayer, BASF, Cacau Show, Eurofarma, Magalu, Natura, Syngenta, Valeo e outras.</span> <a class="link" href="#qualidade">Ver clientes</a></p>
 </header>
 
 <!-- 2. MODELOS -->
@@ -114,7 +125,7 @@ setTimeout(function () { if (!window.__fort) document.documentElement.classList.
   <div class="grade cab">
     <div class="cab-txt rv">
       <h2 class="h2" id="t-modelos">Encontre o seu palete.</h2>
-      <p class="lead">Responda três perguntas. Os modelos que não servem saem de cena.</p>
+      <p class="lead">Responda três perguntas. Mostramos o que está confirmado e separamos o que ainda precisa de consulta técnica.</p>
     </div>
     <form class="seletor rv" id="seletor" style="--i:1" onsubmit="return false">
       <fieldset>
@@ -150,74 +161,125 @@ setTimeout(function () { if (!window.__fort) document.documentElement.classList.
     <output id="contagem" for="seletor" aria-live="polite"><strong>10</strong> modelos</output>
     <button type="button" class="link" id="limpar" hidden>Limpar seleção</button>
   </div>
-  <p class="sem-resultado" id="sem-resultado" role="status">Nenhum modelo da linha atende a essa combinação. Fale com o comercial: <a href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20preciso%20de%20um%20palete%20que%20n%C3%A3o%20encontrei%20na%20lista." target="_blank" rel="noopener">explique o que você precisa</a>.</p>
+  <p class="sem-resultado" id="sem-resultado" role="status"><span class="sr-1">Nenhum modelo com dados confirmados atende a essa combinação.</span> <span class="sr-2">Os modelos listados abaixo precisam de consulta técnica.</span> <a href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20preciso%20de%20um%20palete%20que%20n%C3%A3o%20encontrei%20na%20lista." target="_blank" rel="noopener">Fale com um especialista</a>.</p>
 
   <ul class="cards" id="cards">
-    <li class="card" data-entradas="2" data-rev="nao" data-uso="geral">
-      <div class="tile t1"><img src="assets/img/produtos/fort10.webp" width="450" height="300" loading="lazy" alt="Palete Fort 10 de madeira de pinus, duas entradas, face simples"></div>
+    <!--@cards-->
+    <li class="card" data-id="fort10" data-entradas="2" data-rev="nao" data-uso="geral" data-modelo="Fort 10">
+      <div class="tile t1"><img src="assets/img/produtos/fort10.webp" width="450" height="300" loading="lazy" decoding="async" alt="Palete Fort 10 de madeira de pinus, duas entradas, face simples"></div>
       <h3>Fort 10</h3>
       <p class="fatos">Duas entradas, face simples, não reversível.</p>
-      <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20or%C3%A7amento%20do%20Fort%2010." target="_blank" rel="noopener">Orçar este modelo</a>
+      <p class="validar-nota" hidden>Dado técnico em confirmação. Consulte a engenharia da Fort antes de decidir.</p>
+      <div class="card-acoes">
+        <a class="link" href="#contato" data-modelo="Fort 10">Orçar este modelo</a>
+        <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20preciso%20da%20ficha%20t%C3%A9cnica%20do%20Fort%2010." target="_blank" rel="noopener" data-produto="fort10">Ficha técnica</a>
+      </div>
     </li>
-    <li class="card card-larga" data-entradas="2" data-rev="nao" data-uso="geral">
-      <div class="tile t2"><img src="assets/img/produtos/fort20.webp" width="450" height="300" loading="lazy" alt="Palete Fort 20 de madeira de pinus, duas entradas, dupla face reforçado"></div>
+    <li class="card" data-id="fort20" data-entradas="2" data-rev="nao" data-uso="geral" data-modelo="Fort 20">
+      <div class="tile t2"><img src="assets/img/produtos/fort20.webp" width="450" height="300" loading="lazy" decoding="async" alt="Palete Fort 20 de madeira de pinus, duas entradas, dupla face reforçado"></div>
       <h3>Fort 20</h3>
       <p class="fatos">Duas entradas, dupla face, reforçado, não reversível.</p>
-      <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20or%C3%A7amento%20do%20Fort%2020." target="_blank" rel="noopener">Orçar este modelo</a>
+      <p class="validar-nota" hidden>Dado técnico em confirmação. Consulte a engenharia da Fort antes de decidir.</p>
+      <div class="card-acoes">
+        <a class="link" href="#contato" data-modelo="Fort 20">Orçar este modelo</a>
+        <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20preciso%20da%20ficha%20t%C3%A9cnica%20do%20Fort%2020." target="_blank" rel="noopener" data-produto="fort20">Ficha técnica</a>
+      </div>
     </li>
-    <li class="card" data-entradas="2" data-rev="nao" data-uso="geral">
-      <div class="tile t3"><img src="assets/img/produtos/fort20-fechado.webp" width="450" height="300" loading="lazy" alt="Palete Fort 20 Fechado, com a face superior totalmente fechada"></div>
+    <li class="card" data-id="fort20-fechado" data-entradas="2" data-rev="nao" data-uso="geral" data-modelo="Fort 20 Fechado">
+      <div class="tile t3"><img src="assets/img/produtos/fort20-fechado.webp" width="450" height="300" loading="lazy" decoding="async" alt="Palete Fort 20 Fechado, com a face superior totalmente fechada"></div>
       <h3>Fort 20 Fechado</h3>
       <p class="fatos">Duas entradas, face superior totalmente fechada, dupla face, reforçado, não reversível.</p>
-      <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20or%C3%A7amento%20do%20Fort%2020%20Fechado." target="_blank" rel="noopener">Orçar este modelo</a>
+      <p class="validar-nota" hidden>Dado técnico em confirmação. Consulte a engenharia da Fort antes de decidir.</p>
+      <div class="card-acoes">
+        <a class="link" href="#contato" data-modelo="Fort 20 Fechado">Orçar este modelo</a>
+        <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20preciso%20da%20ficha%20t%C3%A9cnica%20do%20Fort%2020%20Fechado." target="_blank" rel="noopener" data-produto="fort20-fechado">Ficha técnica</a>
+      </div>
     </li>
-    <li class="card" data-entradas="4" data-rev="nao" data-uso="geral">
-      <div class="tile t1"><img src="assets/img/produtos/fort30.webp" width="450" height="300" loading="lazy" alt="Palete Fort 30 de madeira de pinus, quatro entradas, dupla face"></div>
+    <li class="card" data-id="fort30" data-entradas="4" data-rev="nao" data-uso="geral" data-modelo="Fort 30">
+      <div class="tile t1"><img src="assets/img/produtos/fort30.webp" width="450" height="300" loading="lazy" decoding="async" alt="Palete Fort 30 de madeira de pinus, quatro entradas, dupla face"></div>
       <h3>Fort 30</h3>
       <p class="fatos">Quatro entradas, dupla face, não reversível.</p>
-      <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20or%C3%A7amento%20do%20Fort%2030." target="_blank" rel="noopener">Orçar este modelo</a>
+      <p class="validar-nota" hidden>Dado técnico em confirmação. Consulte a engenharia da Fort antes de decidir.</p>
+      <div class="card-acoes">
+        <a class="link" href="#contato" data-modelo="Fort 30">Orçar este modelo</a>
+        <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20preciso%20da%20ficha%20t%C3%A9cnica%20do%20Fort%2030." target="_blank" rel="noopener" data-produto="fort30">Ficha técnica</a>
+      </div>
     </li>
-    <li class="card" data-entradas="2" data-rev="sim" data-uso="geral">
-      <div class="tile t2"><img src="assets/img/produtos/fort40.webp" width="450" height="300" loading="lazy" alt="Palete Fort 40 de madeira de pinus, duas entradas, dupla face reversível"></div>
+    <li class="card" data-id="fort40" data-entradas="2" data-rev="sim" data-uso="geral" data-modelo="Fort 40">
+      <div class="tile t2"><img src="assets/img/produtos/fort40.webp" width="450" height="300" loading="lazy" decoding="async" alt="Palete Fort 40 de madeira de pinus, duas entradas, dupla face reversível"></div>
       <h3>Fort 40</h3>
       <p class="fatos">Duas entradas, dupla face, reversível.</p>
-      <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20or%C3%A7amento%20do%20Fort%2040." target="_blank" rel="noopener">Orçar este modelo</a>
+      <p class="validar-nota" hidden>Dado técnico em confirmação. Consulte a engenharia da Fort antes de decidir.</p>
+      <div class="card-acoes">
+        <a class="link" href="#contato" data-modelo="Fort 40">Orçar este modelo</a>
+        <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20preciso%20da%20ficha%20t%C3%A9cnica%20do%20Fort%2040." target="_blank" rel="noopener" data-produto="fort40">Ficha técnica</a>
+      </div>
     </li>
-    <li class="card" data-entradas="4" data-rev="sim" data-uso="geral">
-      <div class="tile t3"><img src="assets/img/produtos/fort50.webp" width="450" height="300" loading="lazy" alt="Palete Fort 50 de madeira de pinus, quatro entradas, dupla face reversível"></div>
+    <li class="card" data-id="fort50" data-entradas="4" data-rev="sim" data-uso="geral" data-modelo="Fort 50">
+      <div class="tile t3"><img src="assets/img/produtos/fort50.webp" width="450" height="300" loading="lazy" decoding="async" alt="Palete Fort 50 de madeira de pinus, quatro entradas, dupla face reversível"></div>
       <h3>Fort 50</h3>
       <p class="fatos">Quatro entradas, dupla face, reversível.</p>
-      <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20or%C3%A7amento%20do%20Fort%2050." target="_blank" rel="noopener">Orçar este modelo</a>
+      <p class="validar-nota" hidden>Dado técnico em confirmação. Consulte a engenharia da Fort antes de decidir.</p>
+      <div class="card-acoes">
+        <a class="link" href="#contato" data-modelo="Fort 50">Orçar este modelo</a>
+        <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20preciso%20da%20ficha%20t%C3%A9cnica%20do%20Fort%2050." target="_blank" rel="noopener" data-produto="fort50">Ficha técnica</a>
+      </div>
     </li>
-    <li class="card" data-entradas="?" data-rev="?" data-uso="pbr">
-      <div class="tile t1"><img src="assets/img/produtos/pbr1.webp" width="450" height="300" loading="lazy" alt="Palete PBR I de madeira de pinus, com blocos de apoio"></div>
+    <li class="card" data-id="pbr1" data-entradas="?" data-rev="?" data-uso="pbr" data-modelo="PBR I">
+      <div class="tile t1"><img src="assets/img/produtos/pbr1.webp" width="450" height="300" loading="lazy" decoding="async" alt="Palete PBR I de madeira de pinus, com blocos de apoio"></div>
       <h3>PBR I</h3>
-      <p class="fatos">Padrão ABRAS/IPT, o palete dos supermercados. Entradas e face: veja a ficha técnica.</p>
-      <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20or%C3%A7amento%20do%20PBR%20I." target="_blank" rel="noopener">Orçar este modelo</a>
+      <p class="fatos">Padrão ABRAS/IPT, o palete dos supermercados. Entradas e face: consulte a ficha técnica.</p>
+      <p class="validar-nota" hidden>Dado técnico em confirmação. Consulte a engenharia da Fort antes de decidir.</p>
+      <div class="card-acoes">
+        <a class="link" href="#contato" data-modelo="PBR I">Orçar este modelo</a>
+        <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20preciso%20da%20ficha%20t%C3%A9cnica%20do%20PBR%20I." target="_blank" rel="noopener" data-produto="pbr1">Ficha técnica</a>
+      </div>
     </li>
-    <li class="card" data-entradas="?" data-rev="?" data-uso="pbr">
-      <div class="tile t2"><img src="assets/img/produtos/pbr2.webp" width="450" height="300" loading="lazy" alt="Palete PBR II de madeira de pinus"></div>
+    <li class="card" data-id="pbr2" data-entradas="?" data-rev="?" data-uso="pbr" data-modelo="PBR II">
+      <div class="tile t2"><img src="assets/img/produtos/pbr2.webp" width="450" height="300" loading="lazy" decoding="async" alt="Palete PBR II de madeira de pinus"></div>
       <h3>PBR II</h3>
-      <p class="fatos">Padrão ABRAS/IPT, o palete dos supermercados. Entradas e face: veja a ficha técnica.</p>
-      <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20or%C3%A7amento%20do%20PBR%20II." target="_blank" rel="noopener">Orçar este modelo</a>
+      <p class="fatos">Padrão ABRAS/IPT, o palete dos supermercados. Entradas e face: consulte a ficha técnica.</p>
+      <p class="validar-nota" hidden>Dado técnico em confirmação. Consulte a engenharia da Fort antes de decidir.</p>
+      <div class="card-acoes">
+        <a class="link" href="#contato" data-modelo="PBR II">Orçar este modelo</a>
+        <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20preciso%20da%20ficha%20t%C3%A9cnica%20do%20PBR%20II." target="_blank" rel="noopener" data-produto="pbr2">Ficha técnica</a>
+      </div>
     </li>
-    <li class="card" data-entradas="4" data-rev="nao" data-uso="eur">
-      <div class="tile t3"><img src="assets/img/produtos/europalete.webp" width="450" height="243" loading="lazy" alt="Europalete de madeira de pinus, padrão EUR 800 por 1200 milímetros"></div>
+    <li class="card" data-id="europalete" data-entradas="4" data-rev="nao" data-uso="eur" data-modelo="Europalete">
+      <div class="tile t3"><img src="assets/img/produtos/europalete.webp" width="450" height="243" loading="lazy" decoding="async" alt="Europalete de madeira de pinus, padrão EUR 800 por 1200 milímetros"></div>
       <h3>Europalete</h3>
       <p class="fatos">Padrão EUR 800 × 1200 mm, quatro entradas, não reversível, madeira pinus.</p>
-      <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20or%C3%A7amento%20da%20Europalete." target="_blank" rel="noopener">Orçar este modelo</a>
+      <p class="validar-nota" hidden>Dado técnico em confirmação. Consulte a engenharia da Fort antes de decidir.</p>
+      <div class="card-acoes">
+        <a class="link" href="#contato" data-modelo="Europalete">Orçar este modelo</a>
+        <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20preciso%20da%20ficha%20t%C3%A9cnica%20do%20Europalete." target="_blank" rel="noopener" data-produto="europalete">Ficha técnica</a>
+      </div>
     </li>
-    <li class="card" data-entradas="?" data-rev="?" data-uso="bobina">
-      <div class="tile t1"><img src="assets/img/produtos/bobina.webp" width="450" height="300" loading="lazy" alt="Palete para bobina de aço, de madeira de pinus"></div>
+    <li class="card" data-id="bobina" data-entradas="?" data-rev="?" data-uso="bobina" data-modelo="Palete Bobina">
+      <div class="tile t1"><img src="assets/img/produtos/bobina.webp" width="450" height="300" loading="lazy" decoding="async" alt="Palete para bobina de aço, de madeira de pinus"></div>
       <h3>Palete Bobina</h3>
-      <p class="fatos">Padrão para bobina de aço. Entradas e face: veja a ficha técnica.</p>
-      <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20or%C3%A7amento%20do%20Palete%20Bobina." target="_blank" rel="noopener">Orçar este modelo</a>
+      <p class="fatos">Padrão para bobina de aço. Entradas e face: consulte a ficha técnica.</p>
+      <p class="validar-nota" hidden>Dado técnico em confirmação. Consulte a engenharia da Fort antes de decidir.</p>
+      <div class="card-acoes">
+        <a class="link" href="#contato" data-modelo="Palete Bobina">Orçar este modelo</a>
+        <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20preciso%20da%20ficha%20t%C3%A9cnica%20do%20Palete%20Bobina." target="_blank" rel="noopener" data-produto="bobina">Ficha técnica</a>
+      </div>
     </li>
-    <li class="card-nota">
+    <li class="grupo-validar" hidden>
+      <h3>A validar com a engenharia</h3>
+      <p>Estes modelos ainda não têm todos os dados confirmados para a sua seleção. Não os trate como compatíveis sem falar com o comercial.</p>
+    </li>
+    <li class="card-nota card-fixo">
       <h3>Medidas e carga de cada modelo</h3>
-      <p>A ficha técnica completa vem direto do comercial.</p>
+      <p>Dimensões, carga e peso saem na ficha técnica, enviada pelo comercial.</p>
       <a class="link" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20preciso%20da%20ficha%20t%C3%A9cnica%20dos%20paletes." target="_blank" rel="noopener">Pedir a ficha técnica</a>
     </li>
+    <li class="card-nota card-fixo card-duvida">
+      <h3>Ainda não sei o modelo</h3>
+      <p>Conte o que você movimenta e a quantidade. Indicamos o palete.</p>
+      <a class="link" href="#contato" data-modelo="">Pedir indicação</a>
+    </li>
+    <!--/@cards-->
   </ul>
 
   <div class="comp grade rv">
@@ -260,28 +322,33 @@ setTimeout(function () { if (!window.__fort) document.documentElement.classList.
 
 <!-- 3. SERVIÇOS -->
 <section class="cap c-verde servicos" id="servicos" aria-labelledby="t-servicos">
-  <h2 class="so-leitor" id="t-servicos">Serviços</h2>
-  <a class="srv rv" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20fabrica%C3%A7%C3%A3o%20de%20paletes%20na%20minha%20planta." target="_blank" rel="noopener">
-    <span class="srv-nome">Fabricação</span>
-    <span class="srv-det">Produzimos os paletes na planta do cliente: menos estoque parado, entrega mais rápida.</span>
-  </a>
-  <a class="srv rv" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20produ%C3%A7%C3%A3o%20just%20in%20time." target="_blank" rel="noopener">
-    <span class="srv-nome">Just in time</span>
-    <span class="srv-det">Produção conforme a demanda diária da sua operação, no conceito de estoque zero.</span>
-  </a>
-  <a class="srv rv" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20loca%C3%A7%C3%A3o%20de%20paletes." target="_blank" rel="noopener">
-    <span class="srv-nome">Locação</span>
-    <span class="srv-det">Aluguel de paletes para reduzir custo e liberar espaço no seu armazém.</span>
-  </a>
-  <a class="srv rv" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20reforma%20de%20paletes." target="_blank" rel="noopener">
-    <span class="srv-nome">Reforma</span>
-    <span class="srv-det">Retiramos, reformamos e devolvemos no prazo combinado, ou reformamos na sua planta, sem frete.</span>
-  </a>
-  <!-- Fotos de ambiente (opcionais): patio-paletes.jpg e reforma-paletes.jpg em assets/img/ambiente/ -->
-  <div class="srv-fotos">
-    <div class="opc" data-opcional><img src="assets/img/ambiente/patio-paletes.jpg" width="2400" height="1350" loading="lazy" alt="Pátio com pilhas organizadas de paletes de pinus"></div>
-    <div class="opc" data-opcional><img src="assets/img/ambiente/reforma-paletes.jpg" width="2000" height="1500" loading="lazy" alt="Mãos com luvas trocando uma tábua de um palete em uma bancada"></div>
+  <div class="grade srv-cab">
+    <h2 class="h2 rv" id="t-servicos">Quatro formas de ter paletes na operação.</h2>
   </div>
+  <ul class="srv-grade">
+    <!--@servicos-->
+    <li class="srv rv">
+      <h3>Fabricação</h3>
+      <p>Produzimos os paletes na planta do cliente: menos estoque parado e entrega mais rápida.</p>
+      <a class="btn btn-verde" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20fabrica%C3%A7%C3%A3o%20de%20paletes%20na%20minha%20planta." target="_blank" rel="noopener" data-servico="fabricacao">Falar sobre fabricação</a>
+    </li>
+    <li class="srv rv" style="--i:1">
+      <h3>Just in time</h3>
+      <p>Produção conforme a demanda diária da sua operação, no conceito de estoque zero.</p>
+      <a class="btn btn-verde" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20produ%C3%A7%C3%A3o%20just%20in%20time." target="_blank" rel="noopener" data-servico="jit">Falar sobre just in time</a>
+    </li>
+    <li class="srv rv" style="--i:2">
+      <h3>Locação</h3>
+      <p>Aluguel de paletes para quem prefere não manter estoque próprio. As condições de contratação são combinadas com o comercial.</p>
+      <a class="btn btn-verde" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20loca%C3%A7%C3%A3o%20de%20paletes." target="_blank" rel="noopener" data-servico="locacao">Falar sobre locação</a>
+    </li>
+    <li class="srv rv" style="--i:3">
+      <h3>Reforma</h3>
+      <p>Retiramos, reformamos e devolvemos no prazo combinado, ou reformamos na sua planta, sem frete.</p>
+      <a class="btn btn-verde" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20reforma%20de%20paletes." target="_blank" rel="noopener" data-servico="reforma">Falar sobre reforma</a>
+    </li>
+    <!--/@servicos-->
+  </ul>
 </section>
 
 <!-- 4. TECNOLOGIA -->
@@ -291,13 +358,13 @@ setTimeout(function () { if (!window.__fort) document.documentElement.classList.
   </div>
   <div class="tec-num">
     <div class="tec-fig rv">
-      <div class="tec-valor" aria-label="450 paletes por hora">450<sup>/h</sup></div>
-      <p class="tec-leg">Paletes por hora na linha de montagem automática importada da Europa, em operação em Itararé-SP desde 2011.</p>
+      <div class="tec-valor" aria-label="Até 450 paletes por hora">450<sup>/h</sup></div>
+      <p class="tec-leg">Até 450 paletes por hora na linha de montagem automática importada da Europa, em operação em Itararé-SP desde 2011.</p>
     </div>
     <div class="tec-aside rv" style="--i:2">
       <div class="tec-foto"><img src="assets/img/linha-montagem.webp" width="528" height="212" loading="lazy" alt="Linha de montagem automática de paletes da Fort, com esteiras e módulos de pregação"></div>
       <ul class="tec-fatos">
-        <li><strong>PBR I e II</strong> homologados pela ABRAS.</li>
+        <li><strong>Linha PBR:</strong> o padrão ABRAS/IPT usado pelos supermercados.</li>
         <li><strong>Itatinga, desde 2016:</strong> segunda fábrica, com cerca de 3.600 m² cobertos.</li>
       </ul>
     </div>
@@ -310,9 +377,9 @@ setTimeout(function () { if (!window.__fort) document.documentElement.classList.
     <h2 class="h2 rv" id="t-sust">Madeira que volta a crescer.</h2>
   </div>
   <ul class="sust-fatos">
-    <li class="rv"><strong>100%</strong><span>da madeira vem de reflorestamento, com certificação FSC.</span></li>
-    <li class="rv" style="--i:1"><strong>Sem</strong><span>produtos químicos na produção dos paletes.</span></li>
-    <li class="rv" style="--i:2"><strong>Todo</strong><span>resíduo industrial vira biomassa para gerar energia.</span></li>
+    <li class="rv"><strong>Pinus</strong><span>madeira de reflorestamento: plantada para a indústria e colhida para voltar a crescer.</span></li>
+    <li class="rv" style="--i:1"><strong>Energia</strong><span>o resíduo industrial é aproveitado como biomassa para gerar energia.</span></li>
+    <li class="rv" style="--i:2"><strong>Itararé</strong><span>sede junto a uma das maiores áreas de reflorestamento do Sudeste.</span></li>
   </ul>
   <p class="sust-fecho rv">Crescimento sustentável é o nosso forte.</p>
   <!-- Fotos de ambiente (opcionais): floresta-pinus.jpg e biomassa-cavaco.jpg em assets/img/ambiente/ -->
@@ -332,10 +399,10 @@ setTimeout(function () { if (!window.__fort) document.documentElement.classList.
     </div>
   </div>
   <div class="tempo" id="tempo" tabindex="0" role="region" aria-label="Linha do tempo da Fort Paletes">
-    <!-- Marcos a confirmar com a Fort: ano de fundação, certificações e demais datas. Vídeos da Visualy podem entrar em cada marco. -->
+    <!-- Marcos de 2011 e 2016 vêm do site original; confirmar com a Fort. O ano de fundação entra aqui quando for confirmado (PENDENCIAS.md). -->
     <article class="marco m0">
-      <div class="ano">Início<small>Ano a confirmar com a Fort</small></div>
-      <p>Sede em Itararé-SP, junto a uma das maiores áreas de reflorestamento do Sudeste, a menos de 350 km de São Paulo e de Curitiba.</p>
+      <div class="ano">Itararé</div>
+      <p>Sede junto a uma das maiores áreas de reflorestamento do Sudeste, a menos de 350 km de São Paulo e de Curitiba.</p>
     </article>
     <article class="marco m1">
       <div class="ano">2011</div>
@@ -426,42 +493,63 @@ setTimeout(function () { if (!window.__fort) document.documentElement.classList.
         </div>
         <div class="unidade">
           <h3>Itatinga-SP · filial</h3>
-          <p class="pendente">Endereço e telefone da filial em validação com a Fort.</p>
+          <p class="pendente">Endereço e telefone da filial em atualização. Por enquanto, fale com a matriz.</p>
         </div>
       </div>
     </div>
-    <form class="form rv" id="form-orcamento" style="--i:1" action="mailto:contato@fortpaletes.com.br" method="post" enctype="text/plain" novalidate>
+    <form class="form rv" id="form-orcamento" style="--i:1" novalidate aria-describedby="micro-form">
       <div class="dois">
-        <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" required><span class="erro" id="e-nome"></span></div>
+        <div class="campo"><label for="f-nome">Nome do responsável</label><input id="f-nome" name="nome" type="text" autocomplete="name" required aria-describedby="e-nome"><span class="erro" id="e-nome" role="alert"></span></div>
         <div class="campo"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" type="text" autocomplete="organization"></div>
       </div>
-      <div class="campo"><label for="f-tel">Telefone com DDD</label><input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required><span class="erro" id="e-tel"></span></div>
+      <div class="dois">
+        <div class="campo"><label for="f-tel">Telefone com DDD</label><input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(15) 99999-9999" required aria-describedby="e-tel"><span class="erro" id="e-tel" role="alert"></span></div>
+        <div class="campo"><label for="f-email">E-mail corporativo (opcional)</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email"><span class="erro" id="e-email" role="alert"></span></div>
+      </div>
       <div class="campo">
-        <label for="f-modelo">Modelo</label>
+        <label for="f-modelo">Produto ou serviço</label>
         <select id="f-modelo" name="modelo">
+          <!--@opcoes-form-->
           <option value="">Ainda não sei: quero ajuda para escolher</option>
-          <option>Fort 10</option><option>Fort 20</option><option>Fort 20 Fechado</option><option>Fort 30</option>
-          <option>Fort 40</option><option>Fort 50</option><option>PBR I</option><option>PBR II</option>
-          <option>Europalete</option><option>Palete Bobina</option>
+          <optgroup label="Modelos">
+            <option>Fort 10</option>
+            <option>Fort 20</option>
+            <option>Fort 20 Fechado</option>
+            <option>Fort 30</option>
+            <option>Fort 40</option>
+            <option>Fort 50</option>
+            <option>PBR I</option>
+            <option>PBR II</option>
+            <option>Europalete</option>
+            <option>Palete Bobina</option>
+          </optgroup>
+          <optgroup label="Serviços">
+            <option>Fabricação na minha planta</option>
+            <option>Just in time</option>
+            <option>Locação</option>
+            <option>Reforma</option>
+          </optgroup>
+    <!--/@opcoes-form-->
         </select>
       </div>
       <div class="dois">
-        <div class="campo"><label for="f-qtd">Quantidade por mês</label><input id="f-qtd" name="quantidade" type="text" inputmode="numeric" placeholder="Ex.: 500"></div>
+        <div class="campo"><label for="f-qtd">Quantidade por mês (estimada)</label><input id="f-qtd" name="quantidade" type="text" inputmode="numeric" placeholder="Ex.: 500" aria-describedby="e-qtd"><span class="erro" id="e-qtd" role="alert"></span></div>
         <div class="campo"><label for="f-cidade">Cidade de entrega</label><input id="f-cidade" name="cidade" type="text" autocomplete="address-level2"></div>
       </div>
-      <button class="btn btn-escuro" type="submit">Enviar pelo WhatsApp
+      <div class="campo"><label for="f-obs">Observações (opcional)</label><textarea id="f-obs" name="obs" rows="3"></textarea></div>
+      <button class="btn btn-escuro" type="submit">Preparar pedido no WhatsApp
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
       </button>
       <div class="alt">
-        <button class="link" type="button" id="enviar-email">Prefiro enviar por e-mail</button>
+        <button class="link" type="button" id="enviar-email">Prefiro preparar por e-mail</button>
       </div>
-      <p class="micro">Ao enviar, abrimos o WhatsApp com a sua mensagem pronta. Nada fica salvo neste site.</p>
+      <p class="micro" id="micro-form">Abrimos o WhatsApp (ou o seu aplicativo de e-mail) com a mensagem pronta. <strong>O pedido só é enviado quando você toca em enviar lá.</strong> Este site não recebe nem guarda os dados.</p>
     </form>
   </div>
 </section>
 
 <!-- 10. FAIXA FINAL -->
-<a class="faixa" id="faixa" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20paletes." target="_blank" rel="noopener" aria-label="Pedir orçamento pelo WhatsApp">
+<a class="faixa" id="faixa" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20paletes." target="_blank" rel="noopener">
   <span class="faixa-frase">Fale com o comercial agora e receba o orçamento pelo WhatsApp.</span>
   <svg class="faixa-seta" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38L38 10M16 10h22v22" fill="none" stroke="currentColor" stroke-width="4"/></svg>
   <span class="faixa-palavra" aria-hidden="true">Orçar</span>
@@ -479,11 +567,11 @@ setTimeout(function () { if (!window.__fort) document.documentElement.classList.
     </div>
     <nav class="rod-links" aria-label="Rodapé">
       <div>
-        <h3>A página</h3>
-        <a href="#modelos">Modelos</a><a href="#servicos">Serviços</a><a href="#sustentabilidade">Sustentabilidade</a><a href="#historia">História</a>
+        <p class="rod-tit">O site</p>
+        <a href="#modelos">Produtos</a><a href="#servicos">Serviços</a><a href="#tecnologia">Tecnologia</a><a href="#sustentabilidade">Sustentabilidade</a><a href="#qualidade">Qualidade</a>
       </div>
       <div>
-        <h3>Fort</h3>
+        <p class="rod-tit">Fort</p>
         <a href="blog/">Guia técnico</a>
         <a href="https://www.instagram.com/fortpaletes/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://br.linkedin.com/company/fort-industria-e-comercio-de-embalagens-ltda" target="_blank" rel="noopener">LinkedIn</a>
@@ -498,16 +586,16 @@ setTimeout(function () { if (!window.__fort) document.documentElement.classList.
   <span class="rod-marca" aria-hidden="true">FORT.</span>
 </footer>
 
-<div class="barra-celular" role="group" aria-label="Contato rápido">
+<nav class="barra-celular" aria-label="Contato rápido">
   <a class="btn btn-verde" href="https://wa.me/5515996191239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20paletes.">Orçar no WhatsApp</a>
   <a class="btn btn-papel" href="tel:+551535324754">Ligar</a>
-</div>
+</nav>
 
-<dialog class="dlg" id="dlg-video" aria-label="Vídeo institucional da Fort Paletes">
-  <video controls playsinline preload="none" data-src="assets/video/institucional.mp4"></video>
-  <form method="dialog"><button aria-label="Fechar o vídeo">Fechar</button></form>
-</dialog>
+<!--@dialogo-->
+<!-- sem vídeo completo: salve assets/video/institucional.mp4 e rode node scripts/montar.mjs -->
+    <!--/@dialogo-->
 
+<script src="assets/js/filtro.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>
