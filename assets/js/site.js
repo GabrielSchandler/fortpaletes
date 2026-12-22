@@ -68,6 +68,22 @@
     window.matchMedia('(min-width: 1101px)').addEventListener('change', function (m) { if (m.matches) fecha(false); });
   }
 
+  /* Títulos de seção: cada palavra sobe de uma máscara, em sequência */
+  if (!reduz) {
+    $$('main .h2.rv').forEach(function (h) {
+      var palavras = h.textContent.trim().split(/\s+/);
+      h.setAttribute('aria-label', palavras.join(' '));
+      h.textContent = '';
+      palavras.forEach(function (w, i) {
+        var o = d.createElement('span'); o.className = 'pal'; o.setAttribute('aria-hidden', 'true');
+        var m = d.createElement('span'); m.textContent = w; m.style.setProperty('--w', i);
+        o.appendChild(m); h.appendChild(o);
+        if (i < palavras.length - 1) h.appendChild(d.createTextNode(' '));
+      });
+      h.classList.add('dividido');
+    });
+  }
+
   /* Entrada das partes de cada seção */
   var rv = $$('.rv');
   if (reduz || !('IntersectionObserver' in window)) {
