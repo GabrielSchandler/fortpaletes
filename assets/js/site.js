@@ -235,14 +235,15 @@
     }, { passive: true });
   }
 
-  /* Vídeo do topo: o loop só toca se o arquivo existir, sem economia de dados e sem movimento reduzido */
+  /* Vídeo do topo: toca sempre que o arquivo existir (pedido do cliente), inclusive com "reduzir movimento" ligado no sistema;
+     o botão de pausa fica visível para quem quiser parar. Só não baixa quando o navegador pede economia de dados. */
   var midia = $('#midia');
   var loop = $('#video-loop');
   var conn = navigator.connection || {};
   var btnPausa = $('#pausar-video');
   /* O botão nasce junto do vídeo, atrás do véu; leva-o para a frente do topo, onde pode ser clicado */
   if (btnPausa && $('.hero')) $('.hero').appendChild(btnPausa);
-  if (loop && !reduz && !conn.saveData) {
+  if (loop && !conn.saveData) {
     loop.addEventListener('playing', function () {
       midia.classList.add('tocando');
       if (btnPausa) btnPausa.hidden = false;
