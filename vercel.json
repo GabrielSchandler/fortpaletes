@@ -1,8 +1,8 @@
 {
   "trailingSlash": true,
   "redirects": [
-    { "source": "/empresa", "destination": "/#historia", "permanent": true },
-    { "source": "/empresa/", "destination": "/#historia", "permanent": true },
+    { "source": "/empresa", "destination": "/#empresa", "permanent": true },
+    { "source": "/empresa/", "destination": "/#empresa", "permanent": true },
     { "source": "/produtos", "destination": "/#modelos", "permanent": true },
     { "source": "/produtos/", "destination": "/#modelos", "permanent": true },
     { "source": "/sustentabilidade", "destination": "/#sustentabilidade", "permanent": true },

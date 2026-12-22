@@ -80,3 +80,19 @@ export const SERVICOS = [
 ];
 
 export const MSG_GERAL = 'Olá! Vim pelo site e quero um orçamento de paletes.';
+
+// Logos publicados no site atual da Fort (fortpaletes.com.br). Autorização de uso a confirmar: ver PENDENCIAS.md.
+export const CLIENTES = [
+  { nome: 'Atacadão', arq: 'atacadao', w: 300, h: 84 },
+  { nome: 'Bayer', arq: 'bayer', w: 300, h: 300 },
+  { nome: 'BASF', arq: 'basf', w: 264, h: 96 },
+  { nome: 'Boehringer Ingelheim', arq: 'boehringer', w: 296, h: 89 },
+  { nome: 'Cacau Show', arq: 'cacau-show', w: 300, h: 257 },
+  { nome: 'Corteva', arq: 'corteva', w: 300, h: 59 },
+  { nome: 'Cosan', arq: 'cosan', w: 300, h: 92 },
+  { nome: 'Eurofarma', arq: 'eurofarma', w: 300, h: 69 },
+  { nome: 'Magalu', arq: 'magalu', w: 300, h: 86 },
+  { nome: 'Natura', arq: 'natura', w: 300, h: 229 },
+  { nome: 'Syngenta', arq: 'syngenta', w: 288, h: 87 },
+  { nome: 'Valeo', arq: 'valeo', w: 278, h: 121 },
+];

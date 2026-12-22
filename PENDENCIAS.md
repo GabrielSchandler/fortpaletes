@@ -40,3 +40,11 @@ Prioridade: **P0** bloqueia a publicação; **P1** melhora muito, mas o site sai
 - Páginas próprias de produto e serviço ficam para depois do aceite (o relatório diz "avaliar", sem ampliar o escopo).
 - Repositório segue público (não mudei a visibilidade sem autorização). O `PLANO.md` traz notas internas da reunião: decidir se fica público.
 - Sem back-end: o formulário abre WhatsApp/e-mail e diz isso com clareza.
+
+## Redesign institucional (22/12/2026)
+
+- **Logos de clientes** (Atacadão, Bayer, BASF, Boehringer, Cacau Show, Corteva, Cosan, Eurofarma, Magalu, Natura, Syngenta, Valeo): vieram do site antigo da Fort. Confirmar com a Fort que a exibição está autorizada; sem o aceite, remover a faixa de clientes.
+- **Seção "Como funciona"** (4 passos): é um processo genérico de compra. A Fort precisa confirmar ou corrigir os passos.
+- **FAQ** (6 perguntas): respostas redigidas a partir do site antigo; a Fort revisa, principalmente exportação (ISPM-15) e locação.
+- **Foto de ambiente e vídeo institucional** (Visualy): ainda ausentes. O hero usa a foto aérea da matriz; o vídeo entra sozinho quando existir `assets/video/institucional-loop.*`.
+- **Marcos da história**: 2011 (linha automática) e 2016 (Itatinga) vêm do site antigo; ano de fundação segue sem confirmação e não aparece.
