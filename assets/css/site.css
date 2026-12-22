@@ -222,7 +222,7 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.025em; word-spacing: 0.08em; l
 }
 .hero-veu {
   position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, rgba(8, 21, 13, 0.9) 0%, rgba(8, 21, 13, 0.72) 42%, rgba(8, 21, 13, 0.38) 100%), linear-gradient(0deg, rgba(8, 21, 13, 0.7) 0%, rgba(8, 21, 13, 0) 40%);
+  background: linear-gradient(90deg, rgba(8, 21, 13, 0.84) 0%, rgba(8, 21, 13, 0.58) 45%, rgba(8, 21, 13, 0.22) 100%), linear-gradient(0deg, rgba(8, 21, 13, 0.6) 0%, rgba(8, 21, 13, 0) 35%);
 }
 .hero-grade { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
 .hero-txt { display: grid; justify-items: start; gap: 26px; }
@@ -418,7 +418,8 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.025em; word-spacing: 0.08em; l
 .tec-numero sup { font-size: 0.26em; letter-spacing: -0.02em; margin: 0.12em 0 0 0.1em; color: #fff; }
 .tec-leg { font-size: 1.0625rem; color: rgba(255, 255, 255, 0.82); max-width: 32ch; margin-top: 10px; }
 .tec-vis { display: grid; gap: 22px; }
-.tec-foto { padding: clamp(10px, 2vw, 26px); }
+.tec-foto { aspect-ratio: 4 / 3; }
+.tec-foto img { height: 100%; object-fit: cover; }
 .tec-fatos { display: grid; gap: 14px; }
 .tec-fatos li { display: flex; gap: 14px; align-items: flex-start; color: rgba(255, 255, 255, 0.88); line-height: 1.5; }
 .tec-fatos .ico { margin-top: 2px; width: 26px; height: 26px; padding: 5px; border-radius: 50%; background: var(--verde); color: #08150d; }
@@ -709,8 +710,6 @@ dialog.dlg button { min-height: 44px; min-width: 44px; background: #fff; color: 
 .js .dividido.vis .pal > span { transform: none; }
 .js .h2.dividido.rv { opacity: 1; transform: none; filter: none; }
 .sem-js-ok .pal > span { transform: none !important; }
-.tec-foto { background: #eef1ec; }
-.tec-foto img { mix-blend-mode: multiply; }
 @supports (animation-timeline: view()) {
   .moldura-in img { animation: zoom-rola linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
   @keyframes zoom-rola { from { transform: scale(1.22); } to { transform: scale(1); } }
@@ -725,3 +724,35 @@ dialog.dlg button { min-height: 44px; min-width: 44px; background: #fff; color: 
 
 @media (min-width: 701px) { .h1-l { white-space: nowrap; } }
 .hero-rolar { display: none; }
+
+/* ---------- Assinatura de desenvolvimento (OCTO) ----------
+   Segue o selo do rodapé de octo.net.br: faixa própria abaixo da linha legal, centralizada,
+   com "Desenvolvimento:", o logotipo em branco e o endereço do site. */
+.rod-assinatura { border-top: 1px solid rgba(255, 255, 255, 0.06); background: rgba(0, 0, 0, 0.22); }
+.rod-assinatura .wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 20px 0 24px; text-align: center; }
+.rod-assinatura p { font-size: 0.75rem; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.6); }
+.rod-assinatura a {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 9px; min-width: 44px; min-height: 44px; padding: 8px 14px;
+  border-radius: 12px; text-decoration: none; color: rgba(255, 255, 255, 0.74); font-size: 0.75rem; letter-spacing: 0.01em;
+  transition: color 0.3s var(--ease), background-color 0.4s var(--ease);
+}
+.rod-assinatura img { width: auto; height: 20px; opacity: 0.9; transition: opacity 0.3s var(--ease), transform 0.5s var(--ease); }
+.rod-assinatura a:hover, .rod-assinatura a:focus-visible { color: #fff; background: rgba(255, 255, 255, 0.04); }
+.rod-assinatura a:focus-visible { outline-offset: 1px; }
+.rod-assinatura a:hover img, .rod-assinatura a:focus-visible img { opacity: 1; transform: translateY(-1px); }
+@media (hover: none) { .rod-assinatura a:hover img { transform: none; } }
+/* No celular o body reserva 68px para a barra fixa, que se esconde no fim da página:
+   a faixa da assinatura ocupa esse espaço para não sobrar uma tira branca abaixo do rodapé. */
+@media (max-width: 700px) {
+  .rodape { margin-bottom: calc(-68px - env(safe-area-inset-bottom)); }
+  .rod-assinatura { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+}
+
+.sust-foto { width: 100%; margin-top: 8px; }
+.sust-foto .moldura-in { aspect-ratio: 16 / 10; }
+.sust-foto img { height: 100%; object-fit: cover; object-position: 30% 50%; }
+.sust-grade { align-items: start; }
+
+.hero .pausa { right: auto; left: var(--m); bottom: 92px; z-index: 2; background: rgba(8, 21, 13, 0.55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.hero .pausa:hover { background: rgba(8, 21, 13, 0.8); }
+@media (max-width: 700px) { .hero .pausa { bottom: 72px; } }

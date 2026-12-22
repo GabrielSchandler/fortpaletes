@@ -240,6 +240,8 @@
   var loop = $('#video-loop');
   var conn = navigator.connection || {};
   var btnPausa = $('#pausar-video');
+  /* O botão nasce junto do vídeo, atrás do véu; leva-o para a frente do topo, onde pode ser clicado */
+  if (btnPausa && $('.hero')) $('.hero').appendChild(btnPausa);
   if (loop && !reduz && !conn.saveData) {
     loop.addEventListener('playing', function () {
       midia.classList.add('tocando');

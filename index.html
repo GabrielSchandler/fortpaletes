@@ -9,7 +9,10 @@
 <!--@robots-->
 <meta name="robots" content="noindex, nofollow">
 <!--/@robots-->
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="canonical" href="https://fortpaletes.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -18,8 +21,8 @@
 <meta property="og:image" content="https://fortpaletes.com.br/assets/img/matriz.jpg">
 <meta property="og:url" content="https://fortpaletes.com.br/">
 <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/matriz-hero.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css?v=20261222b">
+<link rel="preload" href="assets/img/hero-poster.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/site.css?v=20261222c">
 <script>
 document.documentElement.className = 'js';
 setTimeout(function () { if (!window.__fort) document.documentElement.classList.add('sem-js-ok'); }, 2500);
@@ -115,9 +118,13 @@ setTimeout(function () { if (!window.__fort) document.documentElement.classList.
 <!-- 1. HERO -->
 <section class="hero" aria-labelledby="t-hero">
   <div class="hero-bg" id="midia">
-    <img src="assets/img/matriz-hero.webp" width="1280" height="505" alt="Vista aérea da fábrica da Fort Paletes em Itararé, com galpões, pátio de estocagem e áreas de reflorestamento ao redor" fetchpriority="high" decoding="async">
+    <img src="assets/img/hero-poster.webp" width="1920" height="1080" alt="Fachada da matriz da Fort Paletes em Itararé, com o letreiro da empresa" fetchpriority="high" decoding="async">
     <!--@video-->
-      <!-- sem vídeo: salve assets/video/institucional-loop.mp4 e .webm e rode node scripts/montar.mjs -->
+      <video id="video-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/hero-poster.webp">
+        <source src="assets/video/institucional-loop.webm" type="video/webm">
+        <source src="assets/video/institucional-loop.mp4" type="video/mp4">
+      </video>
+      <button class="pausa" type="button" id="pausar-video" aria-pressed="false" hidden>Pausar vídeo</button>
 <!--/@video-->
   </div>
   <div class="hero-veu" aria-hidden="true"></div>
@@ -526,7 +533,7 @@ setTimeout(function () { if (!window.__fort) document.documentElement.classList.
     <div class="tec-vis rv" style="--i:2">
       <div class="moldura moldura-escura">
         <div class="moldura-in tec-foto">
-          <img src="assets/img/maquina.webp" width="528" height="212" loading="lazy" decoding="async" alt="Linha de montagem automática de paletes da Fort, com esteiras e módulos de pregação">
+          <img src="assets/img/linha-automatica.webp" width="879" height="846" loading="lazy" decoding="async" alt="Linha de montagem automática da Fort, com o pórtico laranja de pregação posicionando os blocos de madeira">
         </div>
       </div>
       <ul class="tec-fatos">
@@ -585,6 +592,11 @@ setTimeout(function () { if (!window.__fort) document.documentElement.classList.
     <div class="sust-txt">
       <h2 class="h2 rv" id="t-sust" style="--i:1">Madeira que volta a crescer.</h2>
       <p class="lead rv" style="--i:2">Crescimento sustentável é o nosso forte: matéria-prima plantada e aproveitamento do resíduo da produção.</p>
+      <div class="moldura sust-foto rv" style="--i:3">
+        <div class="moldura-in">
+          <img src="assets/img/pilha-paletes.webp" width="1200" height="924" loading="lazy" decoding="async" alt="Pilha de paletes de pinus da Fort, com os blocos carimbados com a marca FORT">
+        </div>
+      </div>
     </div>
     <ul class="sust-lista">
       <li class="sust-item rv">
@@ -804,6 +816,15 @@ setTimeout(function () { if (!window.__fort) document.documentElement.classList.
     <span>© <span id="ano">2026</span> Fort Indústria e Comércio de Embalagens Ltda. Todos os direitos reservados.</span>
     <span><a href="politica-de-privacidade/">Política de privacidade</a> · <a href="#topo">Voltar ao topo</a></span>
   </div>
+  <div class="rod-assinatura">
+    <div class="wrap">
+      <p>Desenvolvimento:</p>
+      <a href="https://www.octo.net.br/" target="_blank" rel="noopener" aria-label="OCTO Tecnologia, www.octo.net.br (abre em nova aba)">
+        <picture><source srcset="assets/img/marca/octo.webp" type="image/webp"><img src="assets/img/marca/octo.png" width="260" height="72" alt="OCTO Tecnologia" loading="lazy" decoding="async"></picture>
+        <span>www.octo.net.br</span>
+      </a>
+    </div>
+  </div>
 </footer>
 <!--/@rodape-->
 
@@ -819,7 +840,7 @@ setTimeout(function () { if (!window.__fort) document.documentElement.classList.
 <!-- sem vídeo completo: salve assets/video/institucional.mp4 e rode node scripts/montar.mjs -->
 <!--/@dialogo-->
 
-<script src="assets/js/filtro.js?v=20261222b" defer></script>
-<script src="assets/js/site.js?v=20261222b" defer></script>
+<script src="assets/js/filtro.js?v=20261222c" defer></script>
+<script src="assets/js/site.js?v=20261222c" defer></script>
 </body>
 </html>

@@ -122,6 +122,15 @@ const rodape = (p) => `<footer class="rodape">
     <span>© <span id="ano">2026</span> ${CONTATO.razao}${CONTATO.cnpj ? ' · CNPJ ' + CONTATO.cnpj : ''}. Todos os direitos reservados.</span>
     <span><a href="${p}politica-de-privacidade/">Política de privacidade</a> · <a href="#topo">Voltar ao topo</a></span>
   </div>
+  <div class="rod-assinatura">
+    <div class="wrap">
+      <p>Desenvolvimento:</p>
+      <a href="https://www.octo.net.br/" target="_blank" rel="noopener" aria-label="OCTO Tecnologia, www.octo.net.br (abre em nova aba)">
+        <picture><source srcset="${p}assets/img/marca/octo.webp" type="image/webp"><img src="${p}assets/img/marca/octo.png" width="260" height="72" alt="OCTO Tecnologia" loading="lazy" decoding="async"></picture>
+        <span>www.octo.net.br</span>
+      </a>
+    </div>
+  </div>
 </footer>`;
 
 const flutuantes = () => `<aside aria-label="Atalho de contato"><a class="fab" href="${wa(MSG_GERAL)}" target="_blank" rel="noopener" aria-label="Falar com o comercial pelo WhatsApp">${ico('chat')}<span>Fale com o comercial</span></a></aside>
@@ -141,7 +150,10 @@ function pagina({ p, titulo, descricao, caminho, corpo, extraHead = '' }) {
 <meta name="description" content="${esc(descricao)}">
 <meta name="theme-color" content="#10241a">
 ${META_ROBOTS}
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="canonical" href="${SITE}${caminho}">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pt_BR">
@@ -149,7 +161,7 @@ ${META_ROBOTS}
 <meta property="og:description" content="${esc(descricao)}">
 <meta property="og:image" content="${SITE}/assets/img/matriz.jpg">
 <link rel="preload" href="${p}assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${p}assets/css/site.css?v=20261222b">
+<link rel="stylesheet" href="${p}assets/css/site.css?v=20261222c">
 <script>document.documentElement.className='js';setTimeout(function(){if(!window.__fort)document.documentElement.classList.add('sem-js-ok')},2500);</script>
 ${extraHead}
 </head>
@@ -162,7 +174,7 @@ ${corpo}
 </main>
 ${rodape(p)}
 ${flutuantes()}
-<script src="${p}assets/js/site.js?v=20261222b" defer></script>
+<script src="${p}assets/js/site.js?v=20261222c" defer></script>
 </body>
 </html>
 `;
@@ -303,7 +315,7 @@ ${SERVICOS.map((s) => `            <option>${esc(s.opcao)}</option>`).join('\n')
 // Vídeo: as fontes e o botão do vídeo completo só entram se os arquivos existirem
 const fontes = [['webm', 'video/webm'], ['mp4', 'video/mp4']].filter(([e]) => tem(`assets/video/institucional-loop.${e}`));
 const bloco_video = fontes.length
-  ? `<video id="video-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/matriz-hero.webp">
+  ? `<video id="video-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/hero-poster.webp">
 ${fontes.map(([e, t]) => `        <source src="assets/video/institucional-loop.${e}" type="${t}">`).join('\n')}
       </video>
       <button class="pausa" type="button" id="pausar-video" aria-pressed="false" hidden>Pausar vídeo</button>`

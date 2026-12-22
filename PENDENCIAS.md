@@ -48,3 +48,11 @@ Prioridade: **P0** bloqueia a publicação; **P1** melhora muito, mas o site sai
 - **FAQ** (6 perguntas): respostas redigidas a partir do site antigo; a Fort revisa, principalmente exportação (ISPM-15) e locação.
 - **Foto de ambiente e vídeo institucional** (Visualy): ainda ausentes. O hero usa a foto aérea da matriz; o vídeo entra sozinho quando existir `assets/video/institucional-loop.*`.
 - **Marcos da história**: 2011 (linha automática) e 2016 (Itatinga) vêm do site antigo; ano de fundação segue sem confirmação e não aparece.
+
+## Vídeo, assinatura e favicon (22/12/2026)
+
+- **Vídeo do topo:** loop de 16,8 s montado a partir do vídeo institucional usado no site v0 (uso autorizado pelo dono da Fort). Só trechos sem texto gravado: o original traz "100% madeira de origem reflorestada", "mais de 25 anos" e os selos PBR/ABRAS/ISO 9001, que seguem sem confirmação. Origem e cortes em `assets/video/LEIA-ME.txt`. O vídeo completo com áudio (Visualy) continua pendente.
+- **"Mais de 25 anos"** aparece gravado no vídeo institucional e bate com a fundação em 1998 que o LinkedIn informa. Confirmar com a Fort antes de usar no site.
+- **Fotos reais** vindas do site v0: pilha de paletes carimbados (Sustentabilidade) e linha automática laranja (Tecnologia).
+- **Não aplicado do site v0** (não confirmado ou aparentemente inventado): "30+ anos", linha do tempo 1994–2024, "500 mil paletes/ano", fichas técnicas com medidas e cargas, "100%"/"0 resíduos", CNC/rastreabilidade, endereço "Av." com o nome completo do distrito. As fichas técnicas do v0 servem só como lista do que pedir à Fort.
+- **Assinatura OCTO** no rodapé, no padrão de octo.net.br; **favicon** com o símbolo da Fort (SVG, ICO, ícone do iPhone e manifest).

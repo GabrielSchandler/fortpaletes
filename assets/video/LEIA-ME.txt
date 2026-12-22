@@ -1,9 +1,18 @@
-Vídeo do topo (Visualy)
+Vídeo do topo
 
-Salve aqui, com estes nomes exatos:
-  institucional-loop.mp4   corte curto de 10 a 20 s, SEM áudio, 1280x720, H.264, até ~3 MB (toca mudo e em loop no topo)
-  institucional-loop.webm  a mesma coisa em WebM/VP9 (opcional, mais leve)
-  institucional.mp4        vídeo completo, COM áudio (abre numa janela ao clicar em "Assistir ao vídeo completo")
+Arquivos em uso (22/12/2026):
+  institucional-loop.mp4   16,8 s, 1920x1080, H.264, sem áudio, faststart (~4,4 MB)
+  institucional-loop.webm  mesma montagem em WebM/VP9, sem áudio (~3,5 MB)
 
-Sem os arquivos, o topo mostra a foto aérea da matriz e o botão do vídeo completo fica escondido.
-Se a Visualy puder entregar um corte vertical 9:16 do loop, avise: dá para usar só no celular.
+Origem: vídeo do topo do site anterior (v0-fort-paletes-update.vercel.app, arquivo "FortHeroInicio",
+2520x1080, 60 s). O dono da Fort autorizou o uso. O original tem textos gravados na imagem
+("100% madeira de origem reflorestada", "mais de 25 anos", selos PBR/ABRAS/ISO 9001), então o loop
+foi montado só com os trechos SEM texto, em cortes que já existiam no vídeo:
+  0,00–1,40 s (fachada da matriz) · 11,90–14,80 s e 20,90–27,10 s (linha de produção)
+  44,00–48,25 s (caminhão saindo) · 53,90–55,95 s (vista aérea da fábrica)
+Recorte central 16:9 (1920x1080, sem ampliar). Pôster: assets/img/hero-poster.webp (primeiro quadro do loop).
+
+O original não tem áudio (trilha muda), por isso não existe institucional.mp4 (vídeo completo).
+Se a Visualy entregar o vídeo institucional completo COM áudio, salve aqui como:
+  institucional.mp4        vídeo completo, COM áudio (abre numa janela ao clicar em "Assistir ao vídeo")
+e rode node scripts/montar.mjs.
